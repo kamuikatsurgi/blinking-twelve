@@ -1,0 +1,153 @@
+[
+  { "id": "set-clock", "title": "Set the clock", "page": 9, "kind": "steps",
+    "ask": ["the time is wrong", "change the hour", "daylight saving", "it says 12H"],
+    "steps": [
+      { "quote": "Touch STOP/Clear.", "do": [{ "press": "CLEAR" }], "expect": { "tone": "key", "heating": false } },
+      { "quote": "Touch and hold Timer/Clock until 12H appears in the display (approximately 3 seconds).", "do": [{ "hold": "TIMER", "seconds": 3 }], "expect": { "digits": "12H" } },
+      { "quote": "Touch START/Enter/+30 sec.", "do": [{ "press": "START" }], "expect": { "tone": "key", "heating": false } },
+      { "quote": "Touch the Number keys to set the time (1, 0, 3, and 0).", "do": [{ "press": "1" }, { "press": "0" }, { "press": "3" }, { "press": "0" }], "expect": { "digits": "10:30" } },
+      { "quote": "Touch START/Enter/+30 sec.", "do": [{ "press": "START" }], "expect": { "digits": "10:30", "heating": false } }
+    ] },
+  { "id": "child-lock", "title": "Lock and unlock the control panel", "page": 9, "kind": "steps",
+    "ask": ["child", "stop kids using it", "it says Loc", "buttons do not work", "wipe the buttons safely"],
+    "steps": [
+      { "quote": "Touch STOP/Clear.", "do": [{ "press": "CLEAR" }], "expect": { "tone": "key" } },
+      { "quote": "Touch STOP/Clear and hold until Loc appears in the display (approximately 3 seconds).", "do": [{ "hold": "CLEAR", "seconds": 3 }], "expect": { "digits": "Loc" } },
+      { "quote": "Touch STOP/Clear and hold until Loc disappears in the display (approximately 3 seconds).", "do": [{ "hold": "CLEAR", "seconds": 3 }], "expect": { "digits": "" } }
+    ] },
+  { "id": "kitchen-timer", "title": "Count down 3 minutes without cooking", "page": 10, "kind": "steps", "before": ["CLEAR"],
+    "ask": ["timer", "remind me in a few minutes", "time my eggs on the stove"],
+    "steps": [
+      { "quote": "Touch Timer/Clock.", "do": [{ "press": "TIMER" }], "expect": { "tone": "key", "heating": false } },
+      { "quote": "Touch the Number keys to set the time (3, 0, and 0).", "do": [{ "press": "3" }, { "press": "0" }, { "press": "0" }], "expect": { "digits": "03:00" } },
+      { "quote": "Touch START/Enter/+30 sec. Time counts down in display.", "do": [{ "press": "START" }, { "wait": 10 }], "expect": { "digits": "02:50", "heating": false } }
+    ] },
+  { "id": "cancel-timer", "title": "Cancel the kitchen timer", "page": 10, "kind": "steps", "before": ["CLEAR", "TIMER", "3", "0", "0", "START"],
+    "ask": ["stop the countdown", "I don't need the reminder any more"],
+    "steps": [
+      { "quote": "Touch Timer/Clock.", "do": [{ "press": "TIMER" }], "expect": { "digits": "", "heating": false } }
+    ] },
+  { "id": "quick-start", "title": "Quick start for 2 minutes on high", "page": 10, "kind": "steps",
+    "ask": ["fast", "just heat it now", "zap my coffee"],
+    "steps": [
+      { "you": "Put the food in and close the door.", "quote": "Touch STOP/Clear.", "do": [{ "press": "CLEAR" }], "expect": { "tone": "key", "heating": false } },
+      { "quote": "Touch START/Enter/+30 sec. four times. The oven starts cooking and the time counts down in the display.", "do": [{ "press": "START" }, { "press": "START" }, { "press": "START" }, { "press": "START" }], "expect": { "digits": "02:00", "heating": true, "ovenLight": true } }
+    ] },
+  { "id": "manual-cook", "title": "Cook for 5:30 at 80% power", "page": 11, "kind": "steps",
+    "ask": ["set my own time", "make it less strong", "cook gently", "microwave for five and a half minutes"],
+    "steps": [
+      { "you": "Put the food in and close the door.", "quote": "Touch STOP/Clear.", "do": [{ "press": "CLEAR" }], "expect": { "tone": "key", "heating": false } },
+      { "quote": "Touch the Number keys to set the time (5:30).", "do": [{ "press": "5" }, { "press": "3" }, { "press": "0" }], "expect": { "digits": "05:30" } },
+      { "quote": "Touch Power Level.", "do": [{ "press": "POWER LEVEL" }], "expect": { "tone": "key", "heating": false } },
+      { "quote": "Touch the number 8 key to select power level 8.", "do": [{ "press": "8" }], "expect": { "digits": "P-80" } },
+      { "quote": "Touch START/Enter/+30 sec.", "do": [{ "press": "START" }], "expect": { "digits": "05:30", "heating": true, "ovenLight": true } },
+      { "quote": "When cooking is complete, a chime sounds and \"End\" appears in the display window.", "do": [{ "wait": 330 }], "expect": { "digits": "End", "tone": "cook-end", "heating": false } },
+      { "quote": "\"End\" remains in the display and the chime repeats every minute until the door is opened, or any button is pressed.", "do": [{ "wait": 60 }], "expect": { "digits": "End", "tone": "cook-end" } }
+    ] },
+  { "id": "sensor-cook", "title": "Sensor cook a potato", "page": 12, "kind": "steps",
+    "ask": ["jacket spud", "baked potatoes", "rice", "bacon", "oatmeal"],
+    "steps": [
+      { "you": "Pierce the potato and put it on a paper towel in the oven.", "quote": "Touch STOP/Clear.", "do": [{ "press": "CLEAR" }], "expect": { "tone": "key" } },
+      { "quote": "Touch Sensor Cook repeatedly until Sc-6 (for cooking potatoes) appears in the display.", "do": [{ "press": "SENSOR COOK" }, { "press": "SENSOR COOK" }, { "press": "SENSOR COOK" }, { "press": "SENSOR COOK" }, { "press": "SENSOR COOK" }, { "press": "SENSOR COOK" }], "expect": { "digits": "Sc-6", "heating": false } },
+      { "quote": "Touch START/Enter/+30 sec. The oven will start automatically.", "do": [{ "press": "START" }], "expect": { "heating": true, "ovenLight": true } }
+    ] },
+  { "id": "sensor-reheat", "title": "Reheat a casserole", "page": 12, "kind": "steps",
+    "ask": ["leftovers", "warm up last night's dinner", "pizza", "pie"],
+    "steps": [
+      { "you": "Cover the dish with vented plastic wrap and put it in.", "quote": "Touch STOP/Clear.", "do": [{ "press": "CLEAR" }], "expect": { "tone": "key" } },
+      { "quote": "Touch Sensor Reheat twice to select Sr-2 (casserole).", "do": [{ "press": "SENSOR REHEAT" }, { "press": "SENSOR REHEAT" }], "expect": { "digits": "Sr-2", "heating": false } },
+      { "quote": "Touch START/Enter/+30 sec. The oven will start automatically.", "do": [{ "press": "START" }], "expect": { "heating": true, "ovenLight": true } }
+    ] },
+  { "id": "popcorn", "title": "Make popcorn", "page": 12, "kind": "steps",
+    "ask": ["movie snack", "pop a bag", "kernels"],
+    "steps": [
+      { "you": "Put one bag on the turntable.", "quote": "Touch STOP/Clear.", "do": [{ "press": "CLEAR" }], "expect": { "tone": "key" } },
+      { "quote": "Touch Popcorn.", "do": [{ "press": "POPCORN" }], "expect": { "digits": "Pop", "heating": false } },
+      { "quote": "Touch START/Enter/+30 sec. The oven will start automatically.", "do": [{ "press": "START" }], "expect": { "heating": true, "ovenLight": true } },
+      { "quote": "When the countdown ends, a melody sounds and \"End\" appears in the display. The oven turns off automatically.", "do": [{ "wait": 150 }], "expect": { "digits": "End", "tone": "cook-end", "heating": false } }
+    ] },
+  { "id": "defrost", "title": "Defrost 1.2 lb of ground beef", "page": 15, "kind": "steps",
+    "ask": ["thaw", "frozen meat", "dinner is still in the freezer"],
+    "steps": [
+      { "you": "Unwrap the meat and put it in a shallow dish in the oven.", "quote": "Touch STOP/Clear.", "do": [{ "press": "CLEAR" }], "expect": { "tone": "key" } },
+      { "quote": "Touch Defrost once to select Meat.", "do": [{ "press": "DEFROST" }], "expect": { "digits": "dEF1" } },
+      { "quote": "Touch START/Enter/+30 sec.", "do": [{ "press": "START" }], "expect": { "tone": "key", "heating": false } },
+      { "quote": "Touch the Number keys to set the weight (1 and 2 for 1.2 lbs).", "do": [{ "press": "1" }, { "press": "2" }], "expect": { "tone": "key", "noTone": "error", "heating": false } },
+      { "quote": "Touch START/Enter/+30 sec. The time counts down in the display.", "do": [{ "press": "START" }], "expect": { "heating": true, "ovenLight": true } }
+    ] },
+
+  { "id": "defrost-chime", "title": "Turn food at the defrost chime", "page": 15, "kind": "note", "before": ["CLEAR", "DEFROST", "START", "1", "2", "START"],
+    "ask": ["it beeped halfway", "flip the meat", "why did it chime early"],
+    "steps": [
+      { "quote": "The oven chimes once, partway through the defrost cycle.", "do": [{ "wait": 216 }], "expect": { "tone": "alarm" } },
+      { "you": "Turn the food over and take out anything thawed.", "quote": "At the chime, open the oven door and turn the food over.", "do": [{ "press": "DOOR OPEN" }], "expect": { "heating": false, "fan": false, "ovenLight": true } },
+      { "quote": "Return the still frozen items to the oven and press START/Enter/+30 sec. to complete the defrost cycle.", "do": [{ "press": "DOOR OPEN" }, { "press": "START" }], "expect": { "heating": true } }
+    ] },
+  { "id": "defrost-limit", "title": "Most fish you can defrost", "page": 15, "kind": "note", "before": ["CLEAR", "DEFROST", "DEFROST", "DEFROST", "START"],
+    "ask": ["too heavy", "weight limit", "how many pounds of salmon"],
+    "steps": [
+      { "quote": "0.1 - 4.0 lbs", "do": [{ "press": "4" }, { "press": "1" }, { "press": "START" }], "expect": { "tone": "error", "heating": false } }
+    ] },
+  { "id": "power-cut", "title": "After a power cut", "page": 9, "kind": "note",
+    "ask": ["outage", "the electricity went off", "I just plugged it in"],
+    "steps": [
+      { "quote": "When the oven is plugged in for the first time or when power resumes after a power interruption, the clock defaults to the 12-hour clock mode and 12H appears in the display.", "do": [{ "press": "CLEAR" }, { "power": false }, { "power": true }], "expect": { "digits": "12H", "heating": false } }
+    ] },
+  { "id": "clock-24", "title": "Switch to a 24-hour clock", "page": 9, "kind": "note",
+    "ask": ["military", "show 18:00 instead of 6:00", "european style time"],
+    "steps": [
+      { "quote": "You can switch between a 12-hour and 24-hour clock mode by touching Timer/Clock after step 2.", "do": [{ "press": "CLEAR" }, { "hold": "TIMER", "seconds": 3 }, { "press": "TIMER" }], "expect": { "digits": "24H" } }
+    ] },
+  { "id": "hide-clock", "title": "Hide the time of day", "page": 9, "kind": "note",
+    "ask": ["blank screen", "turn the display off", "too bright at night"],
+    "steps": [
+      { "quote": "If you don't want the time of day to appear in the display, press the STOP/Clear button, after plugging in the oven.", "do": [{ "press": "CLEAR" }, { "wait": 60 }], "expect": { "digits": "" } }
+    ] },
+  { "id": "open-door", "title": "Interrupt cooking and restart", "page": 9, "kind": "note", "before": ["CLEAR", "1", "0", "0", "START"],
+    "ask": ["door", "pause to stir", "check the food"],
+    "steps": [
+      { "you": "Open the door.", "quote": "The oven stops heating and the fan stops, but the light stays on.", "do": [{ "press": "DOOR OPEN" }], "expect": { "heating": false, "fan": false, "ovenLight": true } },
+      { "you": "Close the door.", "quote": "To restart cooking, close the door and touch START/Enter/+30 sec.", "do": [{ "press": "DOOR OPEN" }, { "press": "START" }], "expect": { "digits": "01:00", "heating": true, "ovenLight": true } }
+    ] },
+  { "id": "stop-cooking", "title": "Stop and clear the cook time", "page": 9, "kind": "note", "before": ["CLEAR", "1", "0", "0", "START"],
+    "ask": ["cancel", "I took the food out early", "get rid of the time left"],
+    "steps": [
+      { "quote": "To stop cooking and clear the remaining cook time, open the door and touch STOP/Clear.", "do": [{ "press": "DOOR OPEN" }, { "press": "CLEAR" }], "expect": { "digits": "", "heating": false, "fan": false } }
+    ] },
+  { "id": "locked-keys", "title": "Press a key while locked", "page": 9, "kind": "note",
+    "ask": ["nothing happens when I press", "why does it keep saying Loc"],
+    "steps": [
+      { "quote": "If the oven is locked, Loc appears in the display when any key is touched.", "do": [{ "press": "CLEAR" }, { "hold": "CLEAR", "seconds": 3 }, { "wait": 5 }, { "press": "START" }], "expect": { "digits": "Loc", "heating": false } }
+    ] },
+  { "id": "lock-clock", "title": "See the clock while locked", "page": 9, "kind": "note", "before": ["START", "1", "0", "3", "0", "START"],
+    "ask": ["where did Loc go", "still tell the time when child-proofed"],
+    "steps": [
+      { "quote": "If set, the time of day reappears in the display after 1 second.", "do": [{ "hold": "CLEAR", "seconds": 3 }, { "wait": 1 }], "expect": { "digits": "10:30" } }
+    ] },
+  { "id": "timer-over", "title": "When the kitchen timer ends", "page": 10, "kind": "note", "before": ["CLEAR", "TIMER", "5", "START"],
+    "ask": ["melody", "it is ringing", "silence the reminder"],
+    "steps": [
+      { "quote": "When the time is over a melody sounds and End displays.", "do": [{ "wait": 5 }], "expect": { "digits": "End", "tone": "alarm", "heating": false } },
+      { "quote": "Press Clear.", "do": [{ "press": "CLEAR" }], "expect": { "digits": "" } }
+    ] },
+  { "id": "add-30", "title": "Add 30 seconds while cooking", "page": 4, "kind": "note", "before": ["CLEAR", "1", "0", "0", "START"],
+    "ask": ["a bit longer", "needs more time", "extend"],
+    "steps": [
+      { "quote": "Touch this key during cooking to increase cook time by 30 seconds.", "do": [{ "press": "START" }], "expect": { "digits": "01:30", "heating": true } }
+    ] },
+  { "id": "longest-cook", "title": "Longest cook time", "page": 10, "kind": "note", "before": ["CLEAR", "9", "9", "4", "0", "START"],
+    "ask": ["maximum", "how long can it run"],
+    "steps": [
+      { "quote": "The cook time can be extended to 99 minutes and 59 seconds.", "do": [{ "press": "START" }], "expect": { "digits": "99:59", "heating": true } }
+    ] },
+  { "id": "default-power", "title": "Power when you don't choose", "page": 11, "kind": "note", "before": ["CLEAR", "1", "0", "0"],
+    "ask": ["default strength", "full blast", "P-HI"],
+    "steps": [
+      { "quote": "If a power level is not selected, the oven defaults to 100% power.", "do": [{ "press": "POWER LEVEL" }], "expect": { "digits": "P-HI" } }
+    ] },
+  { "id": "sensor-door", "title": "Open up during sensor cooking", "page": 12, "kind": "note", "before": ["CLEAR", "SENSOR COOK", "START"],
+    "ask": ["steam", "I peeked too early", "sensor stopped"],
+    "steps": [
+      { "quote": "Opening the door or touching the STOP/Clear key before the steam is detected will stop the process and the oven.", "do": [{ "press": "DOOR OPEN" }], "expect": { "digits": "", "heating": false, "fan": false } }
+    ] }
+]

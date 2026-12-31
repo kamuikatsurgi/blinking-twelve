@@ -1,0 +1,403 @@
+[
+  { "id": "set-clock", "title": "Set the clock", "page": 15, "kind": "steps",
+    "ask": ["the time is wrong", "12:00 is flashing", "change AM to PM", "daylight saving", "the clock is blinking twelve", "the clock is flashing 12:00", "change the time", "change the clock", "clock", "blinking", "flashing"],
+    "steps": [
+      { "quote": "Press CLOCK, the time in the display will begin to flash.", "do": [{ "press": "CLOCK" }], "expect": { "digits": "12:00", "flash": true } },
+      { "quote": "Press the numbers to enter the correct time of day. For example, to set 12:34, press the numbers 1, 2, 3, and 4.", "do": [{ "press": "1" }, { "press": "2" }, { "press": "3" }, { "press": "4" }], "expect": { "digits": "12:34" } },
+      { "quote": "Press CLOCK to toggle and select AM or PM.", "do": [{ "press": "CLOCK" }], "expect": { "digits": "12:34", "lights": ["PM"], "noLights": ["AM"] } },
+      { "quote": "Press START/ENTER to confirm the time entered.", "do": [{ "press": "START" }], "expect": { "digits": "12:34", "flash": false, "lights": ["PM"] } }
+    ] },
+  { "id": "set-timer", "title": "Set a kitchen countdown", "page": 16, "kind": "steps",
+    "ask": ["timer", "remind me in 30 minutes", "egg alarm", "set a timer", "kitchen timer"],
+    "steps": [
+      { "quote": "Press TIMER once. \"00:00\" will show in the display.", "do": [{ "press": "TIMER" }], "expect": { "digits": "00:00" } },
+      { "quote": "Press the numbers to enter the length of time.", "do": [{ "press": "3" }, { "press": "0" }], "expect": { "digits": "00:30" } },
+      { "quote": "Press START/ENTER to start the timer.", "do": [{ "press": "START" }], "expect": { "digits": "30:00", "heating": false } },
+      { "quote": "For remaining time less than an hour, the display shows MM:SS (minutes : seconds)", "do": [{ "wait": 60 }], "expect": { "digits": "29:00" } },
+      { "quote": "When the set time has run out and the remaining time \"00:00\" shows in the display, the alarm rings until any key is pressed.", "do": [{ "wait": 1740 }], "expect": { "digits": "00:00", "tone": "alarm" } }
+    ] },
+  { "id": "volume", "title": "Set the tone volume", "page": 17, "kind": "steps",
+    "ask": ["the beeps are too loud", "make it quieter", "mute"],
+    "steps": [
+      { "quote": "Press SETTINGS.", "do": [{ "press": "SETTINGS" }], "expect": { "digits": "VOL" } },
+      { "quote": "Press START/ENTER to enter \"VOL\" setting.", "do": [{ "press": "START" }], "expect": { "digits": "VOL", "right": "2" } },
+      { "quote": "Press + or – to toggle and select 0, 1, or 2 (MAX), and press START/ENTER.", "do": [{ "press": "0" }, { "press": "START" }], "expect": { "digits": "VOL" } },
+      { "quote": "Press CLEAR/OFF or SETTINGS to exit oven settings.", "do": [{ "press": "CLEAR" }], "expect": { "digits": "12:00" } }
+    ] },
+  { "id": "brightness", "title": "Set the display brightness", "page": 18, "kind": "steps",
+    "ask": ["the screen is too bright", "dim the numbers", "the panel glows at night"],
+    "steps": [
+      { "quote": "Press SETTINGS.", "do": [{ "press": "SETTINGS" }], "expect": { "digits": "VOL" } },
+      { "quote": "Press + or – repeatedly to select \"DISP\", and press START/ENTER.", "do": [{ "press": "5" }, { "press": "START" }], "expect": { "digits": "DISP", "right": "3" } },
+      { "quote": "Press + or – to toggle and select 1, 2, or 3 (MAX), and press START/ENTER.", "do": [{ "press": "0" }, { "press": "START" }], "expect": { "digits": "DISP" } },
+      { "quote": "Press CLEAR/OFF or SETTINGS to exit oven settings.", "do": [{ "press": "SETTINGS" }], "expect": { "digits": "12:00" } }
+    ] },
+  { "id": "hold-setting", "title": "Turn on Keep Warm When Done", "page": 18, "kind": "steps",
+    "ask": ["stay hot after the cook time ends", "don't switch off at the end", "what is HOLD"],
+    "steps": [
+      { "quote": "Press SETTINGS.", "do": [{ "press": "SETTINGS" }], "expect": { "digits": "VOL" } },
+      { "quote": "Press + or – repeatedly to select \"HOLD\", and press START/ENTER.", "do": [{ "press": "5" }, { "press": "5" }, { "press": "START" }], "expect": { "digits": "HOLD", "right": "OFF" } },
+      { "quote": "Press + or – to toggle and select On or Off, and press START/ENTER.", "do": [{ "press": "5" }, { "press": "START" }], "expect": { "digits": "HOLD" } },
+      { "quote": "Press CLEAR/OFF or SETTINGS to exit oven settings.", "do": [{ "press": "CLEAR" }], "expect": { "digits": "12:00" } }
+    ] },
+  { "id": "sabbath-on", "title": "Turn on Sabbath mode", "page": 18, "kind": "steps",
+    "ask": ["Star-K", "observe a religious holiday", "display shows a bracket", "what is SABB"],
+    "steps": [
+      { "quote": "Press SETTINGS.", "do": [{ "press": "SETTINGS" }], "expect": { "digits": "VOL" } },
+      { "quote": "Press + or – repeatedly to select \"SABB\", and press START/ENTER.", "do": [{ "press": "5" }, { "press": "5" }, { "press": "5" }, { "press": "START" }], "expect": { "digits": "SABB", "right": "OFF" } },
+      { "quote": "Press + or – to toggle and select On or Off, and press START/ENTER. A single bracket \"]\" will appear in the display indicating that the Sabbath mode is active.", "do": [{ "press": "5" }, { "press": "START" }], "expect": { "lights": ["]"] } },
+      { "quote": "Press CLEAR/OFF or SETTINGS to exit oven settings.", "do": [{ "press": "CLEAR" }], "expect": { "digits": "", "lights": ["]"], "heating": false } }
+    ] },
+  { "id": "scale", "title": "Change the temperature scale", "page": 19, "kind": "steps",
+    "ask": ["celsius", "fahrenheit", "show degrees C"],
+    "steps": [
+      { "quote": "Press SETTINGS.", "do": [{ "press": "SETTINGS" }], "expect": { "digits": "VOL" } },
+      { "quote": "Press + or – repeatedly to select \"DEG\", and press START/ENTER.", "do": [{ "press": "5" }, { "press": "5" }, { "press": "5" }, { "press": "5" }, { "press": "START" }], "expect": { "digits": "DEG", "right": "F" } },
+      { "quote": "Press + or – to toggle and select F or C, and press START/ENTER.", "do": [{ "press": "5" }, { "press": "START" }], "expect": { "digits": "DEG" } },
+      { "quote": "Press CLEAR/OFF or SETTINGS to exit oven settings.", "do": [{ "press": "CLEAR" }], "expect": { "digits": "12:00" } }
+    ] },
+  { "id": "calibrate", "title": "Adjust the temperature calibration", "page": 19, "kind": "steps",
+    "ask": ["my oven runs cold", "food is always overcooked", "oven runs too hot", "thermostat offset"],
+    "steps": [
+      { "quote": "Press SETTINGS.", "do": [{ "press": "SETTINGS" }], "expect": { "digits": "VOL" } },
+      { "quote": "Press + or – repeatedly to select \"CAL\", and press START/ENTER.", "do": [{ "press": "0" }, { "press": "0" }, { "press": "START" }], "expect": { "digits": "CAL", "right": "00" } },
+      { "quote": "Press + or – to toggle and select between -25°F and 25°F, and press START/ENTER.", "do": [{ "press": "5" }, { "press": "START" }], "expect": { "digits": "CAL" } },
+      { "quote": "Press CLEAR/OFF or SETTINGS to exit oven settings.", "do": [{ "press": "CLEAR" }], "expect": { "digits": "12:00" } }
+    ] },
+  { "id": "demo", "title": "Turn on Demo mode", "page": 19, "kind": "steps",
+    "ask": ["shop display", "try the buttons without heat", "what is SALE"],
+    "steps": [
+      { "quote": "Press SETTINGS.", "do": [{ "press": "SETTINGS" }], "expect": { "digits": "VOL" } },
+      { "quote": "Press + or – repeatedly to select \"SALE\", and press START/ENTER.", "do": [{ "press": "0" }, { "press": "START" }], "expect": { "digits": "SALE", "right": "OFF" } },
+      { "quote": "Press + or – to toggle and select On or Off, and press START/ENTER.", "do": [{ "press": "5" }, { "press": "START" }], "expect": { "digits": "SALE" } },
+      { "quote": "Press CLEAR/OFF or SETTINGS to exit oven settings.", "do": [{ "press": "CLEAR" }], "expect": { "digits": "12:00" } }
+    ] },
+  { "id": "warming-zone", "title": "Turn on the warming zone", "page": 26, "kind": "steps",
+    "ask": ["keep a pot hot on the cooktop", "back center of the glass", "WARM ZONE", "warm zone on the cooktop", "warming area"],
+    "steps": [
+      { "quote": "Press WARM ZONE on the oven control panel to turn on warming zone. \"WARMING ZONE\" will be shown in the display.", "do": [{ "press": "WARM ZONE" }], "expect": { "lights": ["WARMING ZONE"] } },
+      { "quote": "Press WARM ZONE again to turn off warming zone.", "do": [{ "press": "WARM ZONE" }], "expect": { "noLights": ["WARMING ZONE"] } }
+    ] },
+  { "id": "pizza", "title": "Cook a pizza", "page": 32, "kind": "steps",
+    "ask": ["pepperoni", "crispy crust", "pastries with wet topping", "frozen pizza", "pizza mode"],
+    "steps": [
+      { "quote": "Press PIZZA. The default set temperature 400°F is shown in the display.", "do": [{ "press": "PIZZA" }], "expect": { "right": "400", "lights": ["PIZZA", "°F"] } },
+      { "quote": "(Optional) Enter desired temperature with the number pads.", "do": [{ "press": "4" }, { "press": "2" }, { "press": "5" }], "expect": { "right": "425" } },
+      { "quote": "Press START/ENTER. The oven turns on and starts preheating.", "do": [{ "press": "START" }], "expect": { "heating": true, "lights": ["PIZZA"] } },
+      { "quote": "Once the oven reaches the set temperature, a tone sounds.", "do": [{ "wait": 1200 }], "expect": { "right": "425", "tone": "preheat-done", "heating": true } },
+      { "quote": "Place the food in the oven after preheating.", "you": "Put the pizza in." },
+      { "quote": "Press CLEAR/OFF when cooking is finished, and remove the food from the oven.", "do": [{ "press": "CLEAR" }], "you": "Take the pizza out.", "expect": { "heating": false, "noLights": ["PIZZA"] } }
+    ] },
+  { "id": "air-fry", "title": "Air fry food", "page": 32, "kind": "steps",
+    "ask": ["french fries", "crispy without oil", "chicken wings", "use the air fryer", "make fries"],
+    "steps": [
+      { "quote": "Press AIR FRY. The default air fry temperature 400°F is shown in the display.", "do": [{ "press": "AIR FRY" }], "expect": { "right": "400", "lights": ["AIR FRY"] } },
+      { "quote": "Set the air fry temperature. (Press 3, 7, and 5.)", "do": [{ "press": "3" }, { "press": "7" }, { "press": "5" }], "expect": { "right": "375" } },
+      { "quote": "Press START/ENTER. The oven turns on and starts preheating.", "do": [{ "press": "START" }], "expect": { "heating": true, "fan": true, "lights": ["AIR FRY"] } },
+      { "quote": "Once the oven reaches the set temperature, a tone sounds.", "do": [{ "wait": 1200 }], "expect": { "right": "375", "tone": "preheat-done" } },
+      { "quote": "Place the food in the oven after preheating.", "you": "Put the food in." },
+      { "quote": "Press CLEAR/OFF when cooking is finished, and remove the food from the oven.", "do": [{ "press": "CLEAR" }], "you": "Take the food out.", "expect": { "heating": false, "fan": false, "noLights": ["AIR FRY"] } }
+    ] },
+  { "id": "bake", "title": "Bake at 375", "page": 33, "kind": "steps",
+    "ask": ["make a cake", "cookies", "just turn the oven on", "preheat", "bake something", "turn on the oven", "preheat the oven", "bake a cake", "change the baking temperature"],
+    "steps": [
+      { "quote": "Press BAKE. The default bake temperature 350°F is shown in the display.", "do": [{ "press": "BAKE" }], "expect": { "right": "350", "lights": ["BAKE", "°F"] } },
+      { "quote": "Set the bake temperature. (Press 3, 7, and 5.)", "do": [{ "press": "3" }, { "press": "7" }, { "press": "5" }], "expect": { "right": "375" } },
+      { "quote": "Press START/ENTER. The oven turns on and starts preheating.", "do": [{ "press": "START" }], "expect": { "heating": true, "lights": ["BAKE"] } },
+      { "quote": "Once the oven reaches the set temperature, a tone sounds.", "do": [{ "wait": 1200 }], "expect": { "right": "375", "tone": "preheat-done", "heating": true } },
+      { "quote": "Place the food in the oven after preheating.", "you": "Put the food in." },
+      { "quote": "Press CLEAR/OFF when cooking is finished, and remove the food from the oven.", "do": [{ "press": "CLEAR" }], "you": "Take the food out.", "expect": { "heating": false, "noLights": ["BAKE"] } }
+    ] },
+  { "id": "broil", "title": "Broil food", "page": 34, "kind": "steps",
+    "ask": ["grill a steak", "melt cheese on top", "brown the top", "sear", "broil", "use the broiler", "grill something"],
+    "steps": [
+      { "quote": "Press BROIL. The default broil setting is High Broil.", "do": [{ "press": "BROIL" }], "expect": { "lights": ["BROIL", "HI"], "noLights": ["LO"] } },
+      { "quote": "(Optional) Press BROIL again to select Low Broil if desired.", "do": [{ "press": "BROIL" }], "expect": { "lights": ["BROIL", "LO"], "noLights": ["HI"] } },
+      { "quote": "Press START/ENTER. The oven turns on and starts preheating.", "do": [{ "press": "START" }], "expect": { "heating": true, "lights": ["BROIL", "LO"] } },
+      { "quote": "Allow the oven preheat for approximately 5 minutes before placing the food in the oven.", "do": [{ "wait": 300 }], "you": "Put the food in and close the door.", "expect": { "heating": true, "lights": ["BROIL"] } },
+      { "quote": "Press CLEAR/OFF when cooking is finished, and remove the food from the oven.", "do": [{ "press": "CLEAR" }], "you": "Take the food out.", "expect": { "heating": false, "noLights": ["BROIL", "LO"] } }
+    ] },
+  { "id": "convect-roast", "title": "Use Convect Roast", "page": 35, "kind": "steps",
+    "ask": ["cook a whole chicken", "turkey", "beef joint with the fan", "roast a chicken", "roast meat"],
+    "steps": [
+      { "quote": "Press CONVECT ROAST. The default roast temperature 350°F is shown in the display.", "do": [{ "press": "CONVECT ROAST" }], "expect": { "right": "350", "lights": ["CONVECT", "ROAST"] } },
+      { "quote": "Set the roast temperature. (Press 3, 7, and 5.)", "do": [{ "press": "3" }, { "press": "7" }, { "press": "5" }], "expect": { "right": "375" } },
+      { "quote": "Press START/ENTER. The oven turns on and starts preheating.", "do": [{ "press": "START" }], "expect": { "heating": true, "fan": true, "lights": ["CONVECT", "ROAST"] } },
+      { "quote": "Once the oven reaches the set temperature, a tone sounds.", "do": [{ "wait": 1200 }], "expect": { "right": "375", "tone": "preheat-done", "fan": true } },
+      { "quote": "Place the food in the oven after preheating.", "you": "Put the food in." },
+      { "quote": "Press CLEAR/OFF when cooking is finished, and remove the food from the oven.", "do": [{ "press": "CLEAR" }], "you": "Take the food out.", "expect": { "heating": false, "fan": false, "noLights": ["CONVECT", "ROAST"] } }
+    ] },
+  { "id": "convect-bake", "title": "Use Convect Bake", "page": 36, "kind": "steps",
+    "ask": ["several racks at once", "muffins on two shelves", "fan oven baking", "bake with the fan", "bake cookies on two racks", "convection"],
+    "steps": [
+      { "quote": "Press CONVECT BAKE. The default convection bake temperature 350°F is shown in the display.", "do": [{ "press": "CONVECT BAKE" }], "expect": { "right": "350", "lights": ["CONVECT", "BAKE"] } },
+      { "quote": "Set the bake temperature. (Press 3, 7, and 5.)", "do": [{ "press": "3" }, { "press": "7" }, { "press": "5" }], "expect": { "right": "375" } },
+      { "quote": "Press START/ENTER. The oven turns on and starts preheating.", "do": [{ "press": "START" }], "expect": { "heating": true, "fan": true, "lights": ["CONVECT", "BAKE"] } },
+      { "quote": "Once the oven reaches the set temperature, a tone sounds.", "do": [{ "wait": 1200 }], "expect": { "right": "375", "tone": "preheat-done", "fan": true } },
+      { "quote": "Place the food in the oven after preheating.", "you": "Put the food in." },
+      { "quote": "Press CLEAR/OFF when cooking is finished, and remove the food from the oven.", "do": [{ "press": "CLEAR" }], "you": "Take the food out.", "expect": { "heating": false, "fan": false, "noLights": ["CONVECT", "BAKE"] } }
+    ] },
+  { "id": "proof", "title": "Proof dough", "page": 37, "kind": "steps",
+    "ask": ["let bread rise", "yeast", "a gently warm oven"],
+    "steps": [
+      { "quote": "Press PROOF once.", "do": [{ "press": "PROOF" }], "expect": { "lights": ["PROOF"] } },
+      { "quote": "Place the food in the oven.", "you": "Put the covered dough in." },
+      { "quote": "Press START/ENTER.", "do": [{ "press": "START" }], "expect": { "lights": ["PROOF"], "fan": true, "ovenLight": true } },
+      { "quote": "To cancel the Proof mode, press CLEAR/OFF.", "do": [{ "press": "CLEAR" }], "expect": { "noLights": ["PROOF"], "fan": false, "ovenLight": false } }
+    ] },
+  { "id": "keep-warm", "title": "Use Keep Warm", "page": 37, "kind": "steps",
+    "ask": ["hold dinner until guests arrive", "stop food going cold", "150 degrees", "keep dinner warm", "keep food hot"],
+    "steps": [
+      { "quote": "Press PROOF twice.", "do": [{ "press": "PROOF" }, { "press": "PROOF" }], "expect": { "lights": ["WARM"], "noLights": ["PROOF"] } },
+      { "quote": "Place or keep the food in the oven.", "you": "Put the hot food in." },
+      { "quote": "Press START/ENTER.", "do": [{ "press": "START" }], "expect": { "lights": ["WARM"], "heating": true } },
+      { "quote": "To cancel the Keep Warm mode, press CLEAR/OFF.", "do": [{ "press": "CLEAR" }], "expect": { "noLights": ["WARM"], "heating": false } }
+    ] },
+  { "id": "timed-cook", "title": "Bake for 30 minutes", "page": 38, "kind": "steps",
+    "ask": ["switch off by itself", "set a cook time", "automatic shut off", "turn the oven off automatically", "stop cooking by itself"],
+    "before": ["CLOCK", "1", "2", "0", "0", "START"],
+    "steps": [
+      { "quote": "Press BAKE. The default bake temperature 350°F is shown in the display.", "do": [{ "press": "BAKE" }], "expect": { "right": "350", "lights": ["BAKE"] } },
+      { "quote": "Set the bake temperature. (Press 3, 7, and 5.)", "do": [{ "press": "3" }, { "press": "7" }, { "press": "5" }], "expect": { "right": "375" } },
+      { "quote": "Press START/ENTER. The oven turns on and starts preheating.", "do": [{ "press": "START" }], "expect": { "heating": true } },
+      { "quote": "Once the oven reaches the set temperature, a tone sounds.", "do": [{ "wait": 1200 }], "expect": { "right": "375", "tone": "preheat-done" } },
+      { "quote": "Place the food in the oven after preheating.", "you": "Put the food in." },
+      { "quote": "Press COOK TIME. The default countdown timer 00:00 (hh:mm) is shown in the display.", "do": [{ "press": "COOK TIME" }], "expect": { "digits": "00:00", "heating": true } },
+      { "quote": "Set the cooking time. (Press 3, and 0.)", "do": [{ "press": "3" }, { "press": "0" }], "expect": { "digits": "00:30" } },
+      { "quote": "Press START/ENTER. The countdown timer starts running, and the oven starts or continues to cook for the set amount of time.", "do": [{ "press": "START" }], "expect": { "digits": "00:30", "heating": true, "lights": ["BAKE"] } },
+      { "quote": "When the countdown timer reaches 00:00, a cook end tone sounds and the oven turns off automatically", "do": [{ "wait": 1800 }], "expect": { "digits": "00:00", "tone": "cook-end", "heating": false } },
+      { "quote": "Press CLEAR/OFF to cancel this cooking at any time or to clear the cook end tone when cooking is finished.", "do": [{ "press": "CLEAR" }], "expect": { "heating": false, "noLights": ["BAKE"] } }
+    ] },
+  { "id": "delayed-cook", "title": "Start baking later", "page": 39, "kind": "steps",
+    "ask": ["delay", "have the oven come on at 4:30", "turn on while I'm out", "start the oven later", "delay start", "cook while I'm out", "start cooking at a certain time", "start cooking dinner at"],
+    "before": ["CLOCK", "0", "2", "0", "0", "CLOCK", "START"],
+    "steps": [
+      { "quote": "Press BAKE. The default bake temperature 350°F is shown in the display.", "do": [{ "press": "BAKE" }], "expect": { "right": "350", "lights": ["BAKE"] } },
+      { "quote": "Set the bake temperature. (Press 3, 7, and 5.)", "do": [{ "press": "3" }, { "press": "7" }, { "press": "5" }], "expect": { "right": "375" } },
+      { "quote": "Press DELAY. The current clock flashes in the display.", "do": [{ "press": "DELAY" }], "expect": { "digits": "02:00", "flash": true } },
+      { "quote": "Set the start time of day. (Press 0, 4, 3, and 0. Use the DELAY button to switch between AM and PM if needed.)", "do": [{ "press": "0" }, { "press": "4" }, { "press": "3" }, { "press": "0" }], "expect": { "digits": "04:30", "lights": ["PM"] } },
+      { "quote": "Press START/ENTER, and place the food in the oven. \"DELAY START\" is shown in the display, and the clock alternates between the current time of day and the time when the oven will turn on.", "do": [{ "press": "START" }], "you": "Put the food in.", "expect": { "lights": ["DELAY START"], "alternates": ["02:00", "04:30"], "heating": false } },
+      { "quote": "At the set start time, a cook start tone sounds and the oven begins to cook.", "do": [{ "wait": 9000 }], "expect": { "tone": "cook-start", "heating": true, "lights": ["BAKE"], "noLights": ["DELAY START"] } },
+      { "quote": "Press CLEAR/OFF when cooking is finished, and remove the food from the oven.", "do": [{ "press": "CLEAR" }], "you": "Take the food out.", "expect": { "heating": false, "noLights": ["BAKE"] } }
+    ] },
+  { "id": "delayed-timed-cook", "title": "Start later and stop after 30 minutes", "page": 40, "kind": "steps",
+    "ask": ["dinner ready when I get home", "come on and go off by itself", "delay with a cook time", "start later and switch off by itself", "delayed timed cook", "start and stop on its own"],
+    "before": ["CLOCK", "0", "2", "0", "0", "CLOCK", "START"],
+    "steps": [
+      { "quote": "Press BAKE. The default bake temperature 350°F is shown in the display.", "do": [{ "press": "BAKE" }], "expect": { "right": "350", "lights": ["BAKE"] } },
+      { "quote": "Set the bake temperature. (Press 3, 7, and 5.)", "do": [{ "press": "3" }, { "press": "7" }, { "press": "5" }], "expect": { "right": "375" } },
+      { "quote": "Press DELAY. The current clock flashes in the display.", "do": [{ "press": "DELAY" }], "expect": { "digits": "02:00", "flash": true } },
+      { "quote": "Set the start time of day. (Press 0, 4, 3, and 0. Use the DELAY button to switch between AM and PM if needed.)", "do": [{ "press": "0" }, { "press": "4" }, { "press": "3" }, { "press": "0" }], "expect": { "digits": "04:30", "lights": ["PM"] } },
+      { "quote": "Press START/ENTER. \"DELAY START\" is shown in the display, and the clock alternates between the current time of day and the time when the oven will turn on.", "do": [{ "press": "START" }], "expect": { "lights": ["DELAY START"], "alternates": ["02:00", "04:30"], "heating": false } },
+      { "quote": "Press COOK TIME. The default countdown timer 00:00 (hh:mm) is shown in the display.", "do": [{ "press": "COOK TIME" }], "expect": { "digits": "00:00" } },
+      { "quote": "Set the cooking time. (Press 3, and 0.)", "do": [{ "press": "3" }, { "press": "0" }], "expect": { "digits": "00:30" } },
+      { "quote": "Press START/ENTER. At the set start time, a cook start tone sounds, the countdown timer starts running, and the oven begins to preheat and cook for the set amount of time.", "do": [{ "press": "START" }, { "wait": 9000 }], "expect": { "tone": "cook-start", "heating": true, "noLights": ["DELAY START"] } },
+      { "quote": "When the countdown timer reaches 00:00, a cook end tone sounds and the oven turns off automatically", "do": [{ "wait": 1800 }], "expect": { "digits": "00:00", "tone": "cook-end", "heating": false } },
+      { "quote": "Press CLEAR/OFF to cancel this cooking at any time or to clear the cook end tone when cooking is finished.", "do": [{ "press": "CLEAR" }], "expect": { "heating": false, "noLights": ["BAKE"] } }
+    ] },
+  { "id": "cancel-delay", "title": "Cancel a delayed cook", "page": 40, "kind": "steps",
+    "ask": ["I changed my mind about starting later", "stop it coming on this afternoon", "cancel delay start", "stop a delayed start"],
+    "before": ["CLOCK", "0", "2", "0", "0", "CLOCK", "START", "BAKE", "DELAY", "0", "4", "3", "0", "START"],
+    "steps": [
+      { "quote": "Press CLEAR/OFF at any time. \"DELAY START\" will disappear in the display.", "do": [{ "press": "CLEAR" }], "expect": { "noLights": ["DELAY START", "BAKE"], "heating": false, "digits": "02:00" } }
+    ] },
+  { "id": "sabbath-bake", "title": "Bake continuously in Sabbath mode", "page": 42, "kind": "steps",
+    "ask": ["leave the oven on for a holiday", "two brackets", "preset 250"],
+    "before": ["SETTINGS", "5", "5", "5", "START", "5", "START", "CLEAR"],
+    "steps": [
+      { "quote": "Place the food in the oven.", "you": "Put the food in." },
+      { "quote": "Press 2 in the number pads to select preset 250°F Bake.", "do": [{ "press": "2" }], "expect": { "lights": ["]"], "heating": false } },
+      { "quote": "Press START/ENTER. After a delay between 30 and 60 seconds, a second bracket \"] [\" will appear in the display indicating that the oven is baking.", "do": [{ "press": "START" }, { "wait": 60 }], "expect": { "lights": ["] ["], "heating": true } },
+      { "quote": "After a delay between 30 and 60 seconds, the display will change back to a single bracket \"]\" indicating that the oven is no longer baking.", "do": [{ "press": "CLEAR" }, { "wait": 60 }], "you": "Take the food out.", "expect": { "lights": ["]"], "noLights": ["] ["], "heating": false } }
+    ] },
+  { "id": "sabbath-timed", "title": "Timed bake in Sabbath mode", "page": 42, "kind": "steps",
+    "ask": ["holiday baking that stops after 2 hours", "silent cook on Saturday"],
+    "before": ["SETTINGS", "5", "5", "5", "START", "5", "START", "CLEAR"],
+    "steps": [
+      { "quote": "Place the food in the oven.", "you": "Put the food in." },
+      { "quote": "Press 2 in the number pads to select preset 250°F Bake.", "do": [{ "press": "2" }], "expect": { "lights": ["]"] } },
+      { "quote": "Press 7 in the number pads to select preset 2 hours Cook Time.", "do": [{ "press": "7" }], "expect": { "lights": ["]"] } },
+      { "quote": "Press START/ENTER. After a delay between 30 and 60 seconds, a second bracket \"] [\" will appear in the display indicating that the oven is baking.", "do": [{ "press": "START" }, { "wait": 60 }], "expect": { "lights": ["] ["], "heating": true } },
+      { "quote": "When the cook time expires, the display will change back to a single bracket \"]\" indicating that the oven is no longer baking. No tone will sound when the cook time is complete.", "do": [{ "wait": 7200 }], "expect": { "lights": ["]"], "noLights": ["] ["], "heating": false, "noTone": "cook-end" } }
+    ] },
+  { "id": "steam-clean", "title": "Run Steam Clean", "page": 56, "kind": "steps",
+    "ask": ["steam", "loosen light dirt with water", "quick 30 minute wash"],
+    "steps": [
+      { "quote": "Start with oven at room temperature. Remove oven racks and accessories from the oven.", "you": "Take out the racks." },
+      { "quote": "Scrape off and remove any burnt-on debris with a plastic scraper.", "you": "Scrape off burnt bits." },
+      { "quote": "Close the oven door.", "you": "Pour 1 cup of water onto the oven bottom, then close the door." },
+      { "quote": "Press CLEAN twice. \"STEAM CLEAN\" is shown in the display.", "do": [{ "press": "CLEAN" }, { "press": "CLEAN" }], "expect": { "lights": ["STEAM", "CLEAN"], "noLights": ["SELF"] } },
+      { "quote": "Press START/ENTER to start the 30-minute Steam Clean cycle.", "do": [{ "press": "START" }], "expect": { "lights": ["STEAM", "CLEAN"], "heating": true } },
+      { "quote": "After the Steam Clean cycle, soak up any remaining water and clean the oven cavity immediately", "do": [{ "wait": 1800 }], "you": "Wipe the oven out.", "expect": { "noLights": ["STEAM", "CLEAN"], "heating": false } }
+    ] },
+  { "id": "self-clean", "title": "Run Self Clean", "page": 58, "kind": "steps",
+    "ask": ["burn off heavy grease", "the oven is filthy", "turn soil to ash"],
+    "steps": [
+      { "quote": "Start with oven at room temperature. Remove oven racks and accessories from the oven.", "you": "Take out the racks." },
+      { "quote": "Wipe any heavy spillovers or excess debris. Close the oven door.", "you": "Wipe up spills and close the door." },
+      { "quote": "Press CLEAN once. \"SELF CLEAN\" and the default 5-hour cycle setting are shown in the display.", "do": [{ "press": "CLEAN" }], "expect": { "lights": ["SELF", "CLEAN"], "digits": "05:00" } },
+      { "quote": "(Optional) Press 3, 4, or 5 to select a different cycle setting if desired.", "do": [{ "press": "3" }], "expect": { "digits": "03:00" } },
+      { "quote": "Press START/ENTER to start the Self Clean cycle.", "do": [{ "press": "START" }], "expect": { "lights": ["SELF", "CLEAN"], "heating": true } },
+      { "quote": "The oven door will lock and the display will show the Lock icon after several minutes.", "do": [{ "wait": 600 }], "expect": { "lights": ["LOCK", "DOOR LOCKED"], "heating": true } },
+      { "quote": "After the Self Clean cycle, the lock releases automatically once the oven is cooled.", "do": [{ "wait": 15600 }], "you": "Wipe out the ash.", "expect": { "noLights": ["LOCK", "DOOR LOCKED", "SELF"], "heating": false } }
+    ] },
+
+  { "id": "power-cut-clock", "title": "The clock after a power cut", "page": 15, "kind": "note",
+    "ask": ["the electricity went off", "outage", "breaker tripped", "power went out", "power failure", "after an outage", "electricity went off", "the electricity went out"],
+    "before": ["CLOCK", "0", "2", "0", "0", "START"],
+    "steps": [
+      { "quote": "When the power returns, \"12:00\" will flash in the display and clock must be set again.", "do": [{ "power": false }, { "wait": 60 }, { "power": true }], "expect": { "digits": "12:00", "flash": true } }
+    ] },
+  { "id": "clock-blocked", "title": "The clock is fixed while the timer runs", "page": 15, "kind": "note",
+    "ask": ["CLOCK just beeps at me", "why can't I change the hour", "why can't I change the clock", "clock won't change"],
+    "before": ["TIMER", "3", "0", "START"],
+    "steps": [
+      { "quote": "The time of day cannot be changed during a timed cooking, timer cycle, or Self/Steam Clean cycle.", "do": [{ "press": "CLOCK" }], "expect": { "tone": "error", "digits": "30:00", "flash": false } }
+    ] },
+  { "id": "timer-cancel", "title": "Cancel the timer", "page": 16, "kind": "note",
+    "ask": ["stop the countdown", "I don't need the reminder any more", "cancel the timer", "stop the timer"],
+    "before": ["CLOCK", "0", "2", "0", "0", "START", "TIMER", "3", "0", "START"],
+    "steps": [
+      { "quote": "Press TIMER to cancel the current timer at any time.", "do": [{ "press": "TIMER" }], "expect": { "digits": "02:00" } }
+    ] },
+  { "id": "timer-survives-clear", "title": "CLEAR/OFF leaves the timer running", "page": 16, "kind": "note",
+    "ask": ["does turning the oven off stop my countdown"],
+    "before": ["BAKE", "START", "TIMER", "3", "0", "START"],
+    "steps": [
+      { "quote": "Pressing CLEAR/OFF will not cancel the current timer, but will cancel any oven cooking modes in progress.", "do": [{ "press": "CLEAR" }], "expect": { "digits": "30:00", "heating": false, "noLights": ["BAKE"] } }
+    ] },
+  { "id": "timer-empty", "title": "Leave the timer blank", "page": 16, "kind": "note",
+    "ask": ["I pressed TIMER by mistake"],
+    "before": ["CLOCK", "0", "2", "0", "0", "START", "TIMER"],
+    "steps": [
+      { "quote": "If no numbers are entered, the timer returns to the time of day.", "do": [{ "wait": 60 }], "expect": { "digits": "02:01" } }
+    ] },
+  { "id": "settings-blocked", "title": "Settings are closed while cooking", "page": 17, "kind": "note",
+    "ask": ["SETTINGS won't open", "menu does nothing"],
+    "before": ["BAKE", "START"],
+    "steps": [
+      { "quote": "These settings can only be adjusted or activated while no oven operation is in progress.", "do": [{ "press": "SETTINGS" }], "expect": { "tone": "error", "heating": true, "lights": ["BAKE"] } }
+    ] },
+  { "id": "settings-kept", "title": "Settings survive a power cut", "page": 17, "kind": "note",
+    "ask": ["will it remember my preferences", "is Celsius saved after an outage"],
+    "before": ["SETTINGS", "5", "5", "5", "5", "START", "5", "START", "CLEAR"],
+    "steps": [
+      { "quote": "They remain in the control's memory after a power failure or until changed.", "do": [{ "power": false }, { "wait": 60 }, { "power": true }, { "press": "BAKE" }], "expect": { "right": "175", "lights": ["°C"], "noLights": ["°F"] } }
+    ] },
+  { "id": "warm-when-done", "title": "What HOLD does after a timed cook", "page": 18, "kind": "note",
+    "ask": ["does it stay warm when finished", "150 at the end"],
+    "before": ["SETTINGS", "5", "5", "START", "5", "START", "CLEAR", "CLOCK", "1", "2", "0", "0", "START", "BAKE", "START", "COOK TIME", "1", "START"],
+    "steps": [
+      { "quote": "Keep Warm When Done mode turns on \"Keep Warm\" automatically to maintain oven temperature of 150°F at the end of a timed cook to keep food warm.", "do": [{ "wait": 60 }], "expect": { "lights": ["WARM"], "right": "150", "heating": true, "tone": "cook-end" } }
+    ] },
+  { "id": "demo-no-heat", "title": "Demo mode makes no heat", "page": 19, "kind": "note",
+    "ask": ["the oven stays cold but the buttons work"],
+    "before": ["SETTINGS", "0", "START", "5", "START", "CLEAR", "BAKE"],
+    "steps": [
+      { "quote": "Demo Mode allows user to explore various features and options on the oven user interface without turning on all the functionality (i.e. turning on the heating elements).", "do": [{ "press": "START" }], "expect": { "lights": ["BAKE"], "heating": false } }
+    ] },
+  { "id": "oven-light", "title": "Switch the oven light", "page": 20, "kind": "note",
+    "ask": ["see inside", "lamp", "bulb", "light inside the oven", "switch the lamp on"],
+    "steps": [
+      { "quote": "Press OVEN LIGHT to manually turn the oven lights on or off.", "do": [{ "press": "OVEN LIGHT" }], "expect": { "ovenLight": true } },
+      { "quote": "Press OVEN LIGHT to manually turn the oven lights on or off.", "do": [{ "press": "OVEN LIGHT" }], "expect": { "ovenLight": false } }
+    ] },
+  { "id": "light-self-clean", "title": "No oven light in Self Clean", "page": 20, "kind": "note",
+    "ask": ["can't see in while it's cleaning"],
+    "before": ["CLEAN", "START"],
+    "steps": [
+      { "quote": "The oven lights cannot be turned on if the Self Clean feature is active.", "do": [{ "press": "OVEN LIGHT" }], "expect": { "ovenLight": false, "tone": "error" } }
+    ] },
+  { "id": "lock", "title": "Lock the controls", "page": 20, "kind": "note",
+    "ask": ["child safety", "no buttons work", "stop the kids pressing things", "wipe the panel", "lock", "child lock", "stop kids pressing buttons", "the buttons don't work", "unlock the controls", "lock the controls so my toddler can't"],
+    "steps": [
+      { "quote": "Press and hold LOCK for 3 seconds to activate or deactivate the oven controls.", "do": [{ "hold": "LOCK", "seconds": 3 }], "expect": { "lights": ["LOCK"] } },
+      { "quote": "The Lock feature locks most oven controls to avoid unintended use of the oven.", "do": [{ "press": "BAKE" }], "expect": { "tone": "error", "noLights": ["BAKE"] } },
+      { "quote": "Press and hold LOCK for 3 seconds to activate or deactivate the oven controls.", "do": [{ "hold": "LOCK", "seconds": 3 }], "expect": { "noLights": ["LOCK"] } }
+    ] },
+  { "id": "power-cut-oven", "title": "The oven after a power cut", "page": 28, "kind": "note",
+    "ask": ["will cooking carry on after an outage", "dinner was in when the lights went out"],
+    "before": ["BAKE", "START"],
+    "steps": [
+      { "quote": "Once power is restored, you will need to reset the oven (or Broil mode).", "do": [{ "power": false }, { "wait": 10 }, { "power": true }], "expect": { "heating": false, "noLights": ["BAKE"] } }
+    ] },
+  { "id": "bake-limit", "title": "Baking stops after 12 hours", "page": 31, "kind": "note",
+    "ask": ["I forgot to turn it off", "overnight slow cook"],
+    "before": ["BAKE", "START"],
+    "steps": [
+      { "quote": "The various baking modes have a 12-hour time limit, after which the control will automatically end the baking mode.", "do": [{ "wait": 43200 }], "expect": { "heating": false, "noLights": ["BAKE"] } }
+    ] },
+  { "id": "broil-limit", "title": "Broiling stops after 1 hour", "page": 31, "kind": "note",
+    "ask": ["the top element went off on its own", "how long can I broil", "broiler turned itself off"],
+    "before": ["BROIL", "START"],
+    "steps": [
+      { "quote": "Broil modes have a 1-hour time limit.", "do": [{ "wait": 3600 }], "expect": { "heating": false, "noLights": ["BROIL"] } }
+    ] },
+  { "id": "cook-time-modes", "title": "Modes that take a cook time", "page": 38, "kind": "note",
+    "ask": ["COOK TIME won't work with pizza", "cook time won't work", "cook a pizza for a set time"],
+    "before": ["CLOCK", "1", "2", "0", "0", "START", "PIZZA"],
+    "steps": [
+      { "quote": "This feature can only be used with the Bake, Keep Warm, Convect Roast, Convect Bake modes", "do": [{ "press": "COOK TIME" }], "expect": { "tone": "error", "digits": "12:00", "lights": ["PIZZA"] } }
+    ] },
+  { "id": "mode-first", "title": "Pick a mode before a cook time", "page": 38, "kind": "note",
+    "ask": ["COOK TIME only beeps"],
+    "before": ["CLOCK", "1", "2", "0", "0", "START"],
+    "steps": [
+      { "quote": "Cooking mode must be selected before you can set a cook time.", "do": [{ "press": "COOK TIME" }], "expect": { "tone": "error", "digits": "12:00" } }
+    ] },
+  { "id": "delay-limit", "title": "Delay reaches 12 hours ahead", "page": 39, "kind": "note",
+    "ask": ["start the oven tomorrow afternoon", "how far ahead can I set it", "how far ahead can I delay", "how many hours ahead can it start"],
+    "before": ["CLOCK", "0", "2", "0", "0", "START", "BAKE", "DELAY", "0", "4", "3", "0", "DELAY"],
+    "steps": [
+      { "quote": "Set the oven to turn on at a specific time of day within the next 12 hours.", "do": [{ "press": "START" }], "expect": { "tone": "error", "noLights": ["DELAY START"] } }
+    ] },
+  { "id": "sabbath-power-cut", "title": "Sabbath mode after a power cut", "page": 41, "kind": "note",
+    "ask": ["outage on a holiday", "will the bracket come back"],
+    "before": ["SETTINGS", "5", "5", "5", "START", "5", "START", "CLEAR", "2", "START"],
+    "steps": [
+      { "quote": "If a power outage occurs, the unit will return to Sabbath mode when power is restored but any baking operations that may have been in progress will not resume.", "do": [{ "wait": 60 }, { "power": false }, { "wait": 10 }, { "power": true }], "expect": { "lights": ["]"], "noLights": ["] ["], "heating": false } }
+    ] },
+  { "id": "clean-cooktop", "title": "Self Clean needs the cooktop off", "page": 57, "kind": "note",
+    "ask": ["cleaning won't start", "it beeps when I press start on SELF"],
+    "before": ["WARM ZONE", "CLEAN"],
+    "steps": [
+      { "quote": "Self Clean cannot be started if the Lock feature is active or the surface cooktop is in use.", "do": [{ "press": "START" }], "expect": { "tone": "error", "heating": false } }
+    ] },
+  { "id": "clean-cancel", "title": "Cancel Self Clean", "page": 58, "kind": "note",
+    "ask": ["stop the cleaning cycle", "the door won't open", "smoke while cleaning"],
+    "before": ["CLEAN", "START"],
+    "steps": [
+      { "quote": "Press CLEAR/OFF to cancel Self Clean at any time. The oven door will remained locked until the oven temperature has cooled sufficiently.", "do": [{ "wait": 3600 }, { "press": "CLEAR" }], "expect": { "heating": false, "lights": ["DOOR LOCKED"], "noLights": ["SELF", "CLEAN"] } }
+    ] },
+  {
+    "id": "turn-off",
+    "title": "Turn the oven off",
+    "ask": [
+      "off",
+      "switch off",
+      "stop cooking",
+      "cancel cooking",
+      "shut down"
+    ],
+    "page": 38,
+    "kind": "steps",
+    "before": [
+      "BAKE",
+      "START"
+    ],
+    "steps": [
+      {
+        "quote": "Press CLEAR/OFF to cancel this cooking at any time",
+        "do": [
+          {
+            "press": "CLEAR"
+          }
+        ],
+        "expect": {
+          "heating": false,
+          "right": ""
+        }
+      }
+    ]
+  }
+]

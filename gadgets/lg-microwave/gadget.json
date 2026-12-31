@@ -1,0 +1,61 @@
+{
+  "id": "lg-microwave",
+  "name": "LG countertop microwave oven",
+  "model": "LMC2075",
+  "appliance": "other",
+  "manual": {
+    "title": "LG Microwave Oven Owner's Manual",
+    "url": "https://images.thdstatic.com/catalog/pdfImages/33/337d635d-3ebf-48df-b670-6c865c3dea3a.pdf",
+    "panelPage": 4
+  },
+  "lights": { "top": ["DEFROST", "SENSOR", "COOK"], "units": ["LBS"], "bottom": ["LOCK", "TIMER"] },
+  "groups": [
+    { "id": "modes", "columns": 2, "pads": [
+      { "id": "SENSOR COOK" }, { "id": "SENSOR REHEAT" },
+      { "id": "POPCORN" }, { "id": "DEFROST" }
+    ] },
+    { "id": "numbers", "columns": 3, "pads": [
+      { "id": "1" }, { "id": "2" }, { "id": "3" },
+      { "id": "4" }, { "id": "5" }, { "id": "6" },
+      { "id": "7" }, { "id": "8" }, { "id": "9" },
+      { "id": "POWER LEVEL" }, { "id": "0" }, { "id": "TIMER", "label": "TIMER/CLOCK", "hold": 3 }
+    ] },
+    { "id": "go", "columns": 2, "pads": [
+      { "id": "CLEAR", "label": "STOP/CLEAR/LOCK", "kind": "clear", "hold": 3 },
+      { "id": "START", "label": "START/ENTER/+30 SEC.", "kind": "start" }
+    ] },
+    { "id": "features", "columns": 1, "pads": [{ "id": "DOOR OPEN", "label": "DOOR OPEN/CLOSE" }] }
+  ],
+  "notBuilt": {
+    "SMART DIAGNOSIS": "It is an icon for holding a phone against during a service call, and the manual gives it no other behaviour."
+  },
+  "guesses": [
+    "The door button is unmarked in the drawing. The name DOOR OPEN is ours, and pressing it again closes the door. It makes no sound and works even when the panel is locked.",
+    "The small words on the display are too faint to read in the drawing. The names DEFROST, SENSOR, COOK, LBS, LOCK and TIMER, and when they light, are made up.",
+    "All sensor cooking, reheating and popcorn times are made up, including how long it takes to detect steam. The real oven measures the steam.",
+    "The display shows the food code until steam is detected, then counts down. Popcorn works this way too.",
+    "Defrost times are made up: 6 minutes a pound for meat, poultry and fish, and 3 minutes a pound for bread.",
+    "The defrost chime comes at the halfway point. If you ignore it, the oven keeps going.",
+    "The defrost weight shows without its decimal point, so 1.2 lbs shows as 12. The manual doesn't show this screen.",
+    "A defrost weight of zero or over the limit gives the error tone and must be typed again.",
+    "The pie instructions mention choosing a weight, but no weight step is described, so there isn't one.",
+    "Just after plugging in, TIMER/CLOCK switches between 12H and 24H. Press STOP/CLEAR first to use the kitchen timer.",
+    "Once the clock has been set, the 12 or 24 hour choice is fixed until the power is cut. This is our reading of the note about resetting the clock mode.",
+    "The display shows 00:00 before you type a time. Digits fill in from the right.",
+    "An impossible time of day gives the error tone and must be typed again. There is no AM or PM.",
+    "Typed seconds above 59 are accepted, so 90 means 1 minute 30 seconds. Typed times are capped at 99:59.",
+    "POWER LEVEL only works after a cook time is typed. It shows P-HI first, a number key replaces the level, and pressing POWER LEVEL again goes back to P-HI.",
+    "Heating shows as steadily on at every power level except P-00. A real oven may switch on and off.",
+    "STOP/CLEAR during cooking with the door closed pauses the oven, and a second press clears the time. Before steam is detected, one press cancels everything.",
+    "+30 seconds also works during defrost and once a sensor countdown has begun, but not before steam is detected.",
+    "The oven will not start with the door open. It gives the error tone.",
+    "The oven light goes off when the door is closed and the oven is not cooking.",
+    "The kitchen timer and cooking cannot run at the same time. STOP/CLEAR also cancels the timer.",
+    "Any button clears End and does nothing else. This applies to the kitchen timer too, and the timer melody plays only once.",
+    "When locked with no clock set, Loc goes away after 1 second and the display is blank. The error tone sounds if a key is pressed.",
+    "The panel can only be locked when nothing is running. Holding STOP/CLEAR during cooking acts like a normal press.",
+    "A power cut turns off the lock and forgets everything that was running.",
+    "Half-finished entries stay on the display until you finish or clear them.",
+    "Pressing another food button before START swaps to that food."
+  ]
+}

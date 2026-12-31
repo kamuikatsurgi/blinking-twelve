@@ -1,0 +1,17 @@
+{
+  "How do I set the clock?": "set-clock",
+  "The clock is wrong.": "set-clock",
+  "How do I make popcorn?": "popcorn",
+  "How do I defrost some chicken?": "defrost",
+  "Thaw frozen meat": "defrost",
+  "Lock it so my kids can't use it.": "child-lock",
+  "Heat up leftovers": "sensor-reheat",
+  "How do I use the kitchen timer?": "kitchen-timer",
+  "Cook at half power": "manual-cook",
+  "What happens after a power cut?": "power-cut",
+  "Add thirty seconds": "add-30",
+  "How do I cook a potato?": "sensor-cook",
+  "Tell me a joke": null,
+  "Connect to wifi": null,
+  "What's the weather tomorrow?": null
+}

@@ -1,0 +1,10 @@
+[
+  { "id": "set-timer", "title": "Time 2 minutes", "page": 1, "kind": "steps", "steps": [
+    { "quote": "Press MIN once for each minute.", "do": [{ "press": "MIN" }, { "press": "MIN" }], "expect": { "digits": "02:00" } },
+    { "quote": "Press START/STOP. The ON light comes on.", "do": [{ "press": "START" }], "expect": { "lights": ["ON"] } },
+    { "quote": "The timer beeps at 00:00.", "do": [{ "wait": 120 }], "expect": { "digits": "00:00", "tone": "alarm", "noLights": ["ON"] } }
+  ] },
+  { "id": "clear", "title": "Clear the timer", "page": 1, "kind": "note", "before": ["MIN", "START"], "steps": [
+    { "quote": "Press CLEAR at any time to go back to 00:00.", "do": [{ "press": "CLEAR" }], "expect": { "digits": "00:00", "noLights": ["ON"] } }
+  ] }
+]

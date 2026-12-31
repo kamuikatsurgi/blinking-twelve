@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blinking Twelve</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23120c08'/><text x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' text-anchor='middle' fill='%2359f0c8'>12</text></svg>">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bulbs" id="bulbs" aria-hidden="true"></div>
+<header>
+  <div class="patch">
+    <h1>Blinking Twelve</h1>
+    <p>An agent that reads the manual, so nobody else has to.</p>
+  </div>
+  <nav id="gadgets" aria-label="Gadgets"></nav>
+</header>
+
+<main>
+  <section class="oven" aria-label="Control panel">
+    <p class="plate"><strong id="gadget-name"></strong> <span id="gadget-made"></span></p>
+    <div class="panel" id="panel">
+      <div class="display" id="display" role="img">
+        <div class="lights" id="lights-top"></div>
+        <div class="readout">
+          <div class="seg" id="left"></div>
+          <div class="lights units" id="lights-units"></div>
+          <div class="seg" id="right"></div>
+          <span class="degree" id="degree">°F</span>
+        </div>
+        <div class="lights" id="lights-bottom"></div>
+      </div>
+    </div>
+    <div class="door" id="door" aria-hidden="true"><div class="window"><i></i><i></i></div></div>
+    <div class="tools">
+      <p id="message" role="status"></p>
+      <div>
+        <button id="plug" type="button">Pull the plug</button>
+        <button id="speed" type="button" aria-pressed="false">Speed up time</button>
+        <button id="sound" type="button" aria-pressed="true">Sound</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="counter">
+    <nav class="box" aria-label="What do you want to do?">
+      <h2>What do you want to do?</h2>
+      <form id="ask">
+        <button id="talk" type="button" hidden>Ask out loud</button>
+        <label for="question">Type a question</label>
+        <div><input id="question" autocomplete="off" maxlength="200" placeholder="How do I set the clock?"><button type="submit">Ask</button></div>
+        <p id="answer" role="status"></p>
+      </form>
+      <ul id="tasks"></ul>
+      <button id="check-all" type="button">Test it against the manual</button>
+      <p id="score" role="status"></p>
+    </nav>
+
+    <article class="card" id="card">
+      <div class="card-head">
+        <h2 id="card-title"></h2>
+        <a id="card-page" target="_blank" rel="noopener"></a>
+      </div>
+      <ol id="steps"></ol>
+      <div class="card-actions">
+        <button id="show" class="primary" type="button">Show me</button>
+        <button id="try" type="button">Let me try</button>
+        <button id="stop" type="button" hidden>Stop</button>
+      </div>
+      <details>
+        <summary>What the manual doesn't say</summary>
+        <p>These parts of the copy are guesses:</p>
+        <ul id="guesses"></ul>
+      </details>
+    </article>
+  </div>
+</main>
+<footer><p>Home is where the clock is right.</p></footer>
+
+<svg id="mitt" viewBox="0 0 60 80" aria-hidden="true">
+  <path d="M20 78V48C8 46 2 36 5 29c2-5 8-4 11 1l4 6V16C20 5 28 2 36 2s18 4 18 16v30c0 6-3 10-3 14v16z" fill="#d9442b" stroke="#7c1f10" stroke-width="2.5"/>
+  <path d="M19 65h33v13H19z" fill="#f6e7c4" stroke="#7c1f10" stroke-width="2.5"/>
+  <path d="M29 16l16 16M45 16L29 32M29 34l14 14M45 34L31 48" stroke="#f3a58f" stroke-width="2"/>
+</svg>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

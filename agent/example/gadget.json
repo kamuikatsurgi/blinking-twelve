@@ -1,0 +1,17 @@
+{
+  "id": "example-timer",
+  "name": "Example kitchen timer",
+  "model": "EX-1",
+  "appliance": "other",
+  "manual": { "title": "Made-up manual", "panelPage": 1 },
+  "lights": { "top": ["ON"], "units": [], "bottom": [] },
+  "groups": [
+    { "id": "features", "columns": 1, "pads": [{ "id": "MIN" }] },
+    { "id": "go", "columns": 1, "pads": [
+      { "id": "START", "label": "START/STOP", "kind": "start" },
+      { "id": "CLEAR", "kind": "clear" }
+    ] }
+  ],
+  "notBuilt": {},
+  "guesses": ["The longest time is 99 minutes. The manual gives no limit."]
+}

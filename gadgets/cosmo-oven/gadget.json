@@ -1,0 +1,91 @@
+{
+  "id": "cosmo-oven",
+  "name": "Cosmo 30-inch slide-in electric range",
+  "model": "COS-ERC305WKTD",
+  "appliance": "oven",
+  "manual": {
+    "title": "Cosmo Electric Range COS-ERC305WKTD User Manual",
+    "url": "https://images.thdstatic.com/catalog/pdfImages/8e/8e76df8b-e163-4522-be54-8bcea0765bb6.pdf",
+    "panelPage": 14
+  },
+  "lights": {
+    "top": ["LOCK", "TIMER", "DELAY START", "AM", "PM", "AIR FRY", "PIZZA", "DOOR LOCKED", "WARMING ZONE", "]", "] ["],
+    "units": ["HR", "MIN", "SEC", "-", "°F", "°C"],
+    "bottom": ["CONVECT", "BAKE", "ROAST", "BROIL", "HI", "LO", "PROOF", "WARM", "SELF", "STEAM", "CLEAN"]
+  },
+  "groups": [
+    { "id": "modes", "columns": 2, "pads": [
+      { "id": "PIZZA" }, { "id": "BAKE" },
+      { "id": "AIR FRY" }, { "id": "BROIL" },
+      { "id": "CONVECT ROAST" }, { "id": "CONVECT BAKE" },
+      { "id": "CLEAN" }, { "id": "PROOF" }
+    ] },
+    { "id": "numbers", "columns": 5, "pads": [
+      { "id": "1" }, { "id": "2" }, { "id": "3" }, { "id": "4" }, { "id": "5", "label": "5 +" },
+      { "id": "6" }, { "id": "7" }, { "id": "8" }, { "id": "9" }, { "id": "0", "label": "0 –" }
+    ] },
+    { "id": "go", "columns": 1, "pads": [
+      { "id": "START", "label": "START/ENTER", "kind": "start" },
+      { "id": "CLEAR", "label": "CLEAR/OFF", "kind": "clear" }
+    ] },
+    { "id": "features", "columns": 2, "pads": [
+      { "id": "TIMER" }, { "id": "WARM ZONE" },
+      { "id": "CLOCK" }, { "id": "SETTINGS" },
+      { "id": "COOK TIME" }, { "id": "OVEN LIGHT" },
+      { "id": "DELAY" }, { "id": "LOCK", "hold": 3 }
+    ] }
+  ],
+  "notBuilt": {},
+  "guesses": [
+    "The oven starts at 75°F, heats by half a degree a second and cools by 0.13 degrees a second. The manual gives no heating or cooling speeds.",
+    "There is no door to open, so the door rules are left out: the light coming on, heating pausing, and cooking cancelling after 5 minutes.",
+    "The cooktop knobs and the hot surface light are left out because they are not on the touch panel.",
+    "Error codes (E and a number) never appear.",
+    "The heating sign stays on for the whole cook. A real element would cycle on and off.",
+    "The lock and timer pictures on the display are shown as the words LOCK and TIMER. I assumed the clock-shaped picture is for the timer.",
+    "WARMING ZONE is shown as its own light because the manual says those words appear, though I could not find them in the panel drawing.",
+    "The Sabbath brackets are shown as lights, because the main display here only takes letters and digits.",
+    "A minus light marks calibration settings below zero.",
+    "The clock starts at 12:00 AM and stays at 12:00, flashing, until it is set.",
+    "Typed numbers enter from the right and push older ones off the left.",
+    "A time or temperature that is not allowed gives the error tone when START/ENTER is pressed, and you can type over it.",
+    "COOK TIME and DELAY give the error tone until the clock is set. The manual only says they need it to work properly.",
+    "The clock also cannot be changed while a delayed start is waiting.",
+    "The timer accepts up to 99 in the minutes places, so 90 means an hour and a half. Cook time does the same.",
+    "If you press TIMER and type nothing, the time of day comes back after 30 seconds, or at once with START/ENTER.",
+    "The timer is shown ahead of the cook time or the delayed start when both are running.",
+    "The key that silences the timer alarm does nothing else.",
+    "The timer alarm repeats every 2 seconds and the cook end tone every 10 seconds.",
+    "Cook time counts down in hours and minutes, rounded up to the next minute.",
+    "Cook time can also be set before the oven is started.",
+    "After a timed cook the display stays at 00:00 until a pad is pressed.",
+    "To change the mode or temperature while cooking you must press CLEAR/OFF first.",
+    "CLEAR/OFF always stops the oven, even when you are only typing a time.",
+    "A chosen mode waits for START/ENTER for as long as you like.",
+    "Broil shows 590 or 550 as its temperature, shows the oven warming up, and sounds the preheat tone.",
+    "Proof counts as not heating, because the manual says its warmth comes from the oven lights. The lights stay on during Proof.",
+    "Proof refuses to start above 100°F, and Self Clean above 150°F. The manual only says too warm.",
+    "Keep Warm stops after 3 hours unless a cook time is set. The manual says it keeps food warm for up to 3 hours.",
+    "Proof stops after 12 hours, like the baking modes.",
+    "A cook end tone sounds once when a time limit is reached or a cleaning cycle ends.",
+    "The fan runs only in Air Fry, Convect Roast, Convect Bake and Proof. The cooling fan is not shown.",
+    "Self Clean heats to 880°F and Steam Clean to 200°F. The cleaning screens show time only, not temperature.",
+    "In Self Clean the door locks after 3 minutes and unlocks once the oven is down to 300°F.",
+    "The warming zone counts as the cooktop being in use for Self Clean. Its warning beep uses the error tone.",
+    "A delayed clean or Proof is cancelled with an error tone if it is not allowed to start at the set time.",
+    "The display switches between the two times every 3 seconds during a delayed start.",
+    "A delayed start more than 12 hours ahead, or at the current minute, gives the error tone.",
+    "When the panel is locked, CLEAR/OFF still turns the oven off and any key still silences the timer alarm.",
+    "Tapping LOCK without holding it gives the error tone.",
+    "A power cut also cancels the timer, the panel lock, the oven light and the warming zone.",
+    "The 5 pad is + and the 0 pad is –, as drawn. The settings list goes round in a loop in the order of the manual's table.",
+    "The settings screen shows the setting's name on the left and its value on the right once you enter it.",
+    "Calibration moves in steps of 5°F and is always in Fahrenheit. It is saved but does not change how this oven heats.",
+    "Volume 0 is silent. Volume 1 and the brightness levels are saved but look and sound the same here.",
+    "In Demo mode the oven stays cold, so preheating never finishes.",
+    "In Sabbath mode the brackets change 45 seconds after baking starts or stops. The manual says 30 to 60 seconds.",
+    "Turning on Sabbath mode cancels the timer and turns off the oven light and warming zone. Their pads and LOCK then do nothing.",
+    "In Sabbath mode a new temperature takes effect at once, but a new cook time needs CLEAR/OFF first.",
+    "Pads that do nothing in Sabbath mode are silent, because the manual says tones are disabled."
+  ]
+}

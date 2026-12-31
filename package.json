@@ -1,0 +1,13 @@
+{
+  "name": "blinking-twelve",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Turns gadget manuals into working copies you can press.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "check-quotes": "node scripts/check-quotes.mjs"
+  },
+  "engines": { "node": ">=22" }
+}
